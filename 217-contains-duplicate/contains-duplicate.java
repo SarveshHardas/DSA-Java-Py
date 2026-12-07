@@ -1,12 +1,12 @@
 class Solution {
     public boolean containsDuplicate(int[] nums) {
-        HashSet<Integer> freq = new HashSet<>();
+        Set<Integer> s = new HashSet<>();
 
-        for(int x: nums){
-            if(freq.contains(x)){
-                return true;
+        for(int n: nums){
+            if(!s.contains(n)){
+                s.add(n);
             }else{
-                freq.add(x);
+                return true;
             }
         }
 
