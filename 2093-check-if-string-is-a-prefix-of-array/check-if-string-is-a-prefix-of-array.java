@@ -4,8 +4,6 @@ class Solution {
 
         for(String w: words){
             word.append(w);
-            System.out.println(s);
-            System.out.println(word);
             if(s.equals(word.toString())){
                 return true;
             }
