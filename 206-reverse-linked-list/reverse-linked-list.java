@@ -10,7 +10,7 @@
  */
 class Solution {
     public ListNode reverseList(ListNode head) {
-        if(head == null || head.next == null){
+        if (head == null || head.next == null) {
             return head;
         }
 
@@ -23,8 +23,8 @@ class Solution {
             prev = curr;
             curr = nxt;
             nxt = nxt.next;
-            curr.next = prev;
         }
+        curr.next = prev;
 
         return curr;
     }
