@@ -10,16 +10,22 @@
  */
 class Solution {
     public ListNode reverseList(ListNode head) {
+        if(head == null || head.next == null){
+            return head;
+        }
+
         ListNode curr = head;
+        ListNode nxt = head.next;
         ListNode prev = null;
-        ListNode nxt = null;
-        while(curr != null){
-            nxt = curr.next;
+
+        while (curr != null && nxt != null) {
             curr.next = prev;
             prev = curr;
             curr = nxt;
+            nxt = nxt.next;
+            curr.next = prev;
         }
-        head = prev;
-        return head;
+
+        return curr;
     }
 }
