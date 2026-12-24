@@ -1,44 +1,38 @@
 class Solution {
     public int shipWithinDays(int[] weights, int days) {
-        int min_weight = Integer.MIN_VALUE;
-        int max_weight = 0;
+        int beg = Integer.MIN_VALUE;
+        int end = 0;
+        int ans = 0;
 
-        for (int w : weights) {
-            max_weight += w;
-
-            if (w > min_weight) {
-                min_weight = w;
-            }
+        for(int w: weights){
+            beg = Math.max(beg,w);
+            end += w;
         }
 
-        int beg = min_weight;
-        int end = max_weight;
-        int min_cap = -1;
-
-        while (beg <= end) {
+        while(beg <= end){
             int mid = beg + (end - beg) / 2;
 
-            if (isPossible(weights, mid, days)) {
-                min_cap = mid;
+            if(isPossible(weights,mid,days)){
+                ans = mid;
                 end = mid - 1;
-            } else {
+            }else{
                 beg = mid + 1;
             }
         }
 
-        return min_cap;
+        return ans;
     }
 
-    private boolean isPossible(int[] weights, int capacity, int days){
+    private boolean isPossible(int[] weights, int mid, int days){
         int requiredDays = 1;
         int curr_load = 0;
 
         for(int w: weights){
-            if(curr_load + w > capacity){
-                requiredDays++;
+            if(curr_load + w > mid){
                 curr_load = 0;
+                requiredDays += 1;
             }
-
+            
             curr_load += w;
         }
 
