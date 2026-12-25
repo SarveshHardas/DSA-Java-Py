@@ -1,13 +1,13 @@
 class Solution {
     public int findDuplicate(int[] nums) {
-        HashSet<Integer> set = new HashSet<>();
+        boolean[] set = new boolean[nums.length + 1];
 
-        for(int n: nums){
-            if(set.contains(n)){
+        for (int n : nums) {
+            if (set[n]) {
                 return n;
             }
 
-            set.add(n);
+            set[n] = true;
         }
 
         return -1;
