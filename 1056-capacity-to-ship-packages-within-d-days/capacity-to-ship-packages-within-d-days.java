@@ -4,15 +4,27 @@ class Solution {
         int end = 0;
         int ans = 0;
 
-        for(int w: weights){
-            beg = Math.max(beg,w);
+        for (int w : weights) {
+            beg = Math.max(w, beg);
             end += w;
         }
 
-        while(beg <= end){
+        while (beg <= end) {
             int mid = beg + (end - beg) / 2;
 
-            if(isPossible(weights,mid,days)){
+            int requiredDay = 1;
+            int curr_load = 0;
+
+            for(int w: weights){
+                if(curr_load + w > mid){
+                    requiredDay++;
+                    curr_load = 0;
+                }
+
+                curr_load += w;
+            }
+
+            if(requiredDay <= days){
                 ans = mid;
                 end = mid - 1;
             }else{
@@ -21,21 +33,5 @@ class Solution {
         }
 
         return ans;
-    }
-
-    private boolean isPossible(int[] weights, int mid, int days){
-        int requiredDays = 1;
-        int curr_load = 0;
-
-        for(int w: weights){
-            if(curr_load + w > mid){
-                curr_load = 0;
-                requiredDays += 1;
-            }
-            
-            curr_load += w;
-        }
-
-        return requiredDays <= days;
     }
 }
