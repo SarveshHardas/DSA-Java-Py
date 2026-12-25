@@ -1,15 +1,19 @@
 class Solution {
     public int findDuplicate(int[] nums) {
-        boolean[] set = new boolean[nums.length + 1];
+        int slow = 0;
+        int fast = 0;
 
-        for (int n : nums) {
-            if (set[n]) {
-                return n;
-            }
-
-            set[n] = true;
+        do{
+            slow = nums[slow];
+            fast = nums[nums[fast]];
+        }while(slow != fast);
+        
+        slow = 0;
+        while(slow != fast){
+            slow = nums[slow];
+            fast = nums[fast];
         }
 
-        return -1;
+        return slow;
     }
 }
