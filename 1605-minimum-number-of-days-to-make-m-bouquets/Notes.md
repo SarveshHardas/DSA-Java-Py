@@ -1,1 +1,1 @@
-<h2>minimum-number-of-days-to-make-m-bouquets Notes</h2><hr>[ Countdown 10m, actual time taken: 10m 7s ]
+<h2>minimum-number-of-days-to-make-m-bouquets Notes</h2><hr>[ Countdown 10m, actual time taken: 5m 7s ]
