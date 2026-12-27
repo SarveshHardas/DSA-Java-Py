@@ -13,7 +13,7 @@ class Solution {
             int mid = beg + (end - beg) / 2;
 
             if(isPossible(nums, threshold, mid)){
-                ans = Math.min(mid,ans);
+                ans = mid;
                 end = mid - 1;
             }else{
                 beg = mid + 1;
