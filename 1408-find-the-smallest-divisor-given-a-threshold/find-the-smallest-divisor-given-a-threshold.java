@@ -7,7 +7,7 @@ class Solution {
             end = Math.max(n,end);
         }
 
-        int ans = end;
+        int ans = 0;
 
         while(beg <= end){
             int mid = beg + (end - beg) / 2;
