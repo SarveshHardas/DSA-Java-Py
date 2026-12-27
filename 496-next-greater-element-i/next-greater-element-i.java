@@ -1,23 +1,23 @@
 class Solution {
     public int[] nextGreaterElement(int[] nums1, int[] nums2) {
-        Deque<Integer> stack = new ArrayDeque<>();
-        HashMap<Integer, Integer> map = new HashMap<>();
+        int[] ans = new int[nums1.length];
 
-        for (int n : nums2) {
-            while (!stack.isEmpty() && stack.peek() < n) {
-                map.put(stack.peek(), n);
-                stack.pop();
+        Deque<Integer> sc = new ArrayDeque<>();
+        HashMap<Integer,Integer> map = new HashMap<>();
+
+        for(int n: nums2){
+            while(!sc.isEmpty() && sc.peek() < n){
+                map.put(sc.pop(),n);
             }
-            stack.push(n);
+
+            sc.push(n);
         }
 
-        int[] ans = new int[nums1.length];
-        for (int i = 0; i < nums1.length; i++) {
-            if (!map.containsKey(nums1[i])) {
-                ans[i] = -1;
-            } else {
-                ans[i] = map.get(nums1[i]);
-            }
+        int i = 0;
+        
+        for(int n: nums1){
+            int nge = map.getOrDefault(n,-1);
+            ans[i++] = nge;
         }
 
         return ans;
